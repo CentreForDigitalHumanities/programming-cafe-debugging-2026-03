@@ -186,9 +186,9 @@ class Maze:
         for cell in self.grid[0][1:]:
             visual += '──' if cell & LEFT_OPEN else '┬─'
         visual += '┐\n'
-        for row, cells in enumerate(self.grid[1:]):
+        for row, cells in enumerate(self.grid[1:], 1):
             visual += '│ ' if cells[0] & TOP_OPEN else '├─'
-            for col, cell in enumerate(cells[1:]):
+            for col, cell in enumerate(cells[1:], 1):
                 if self.grid[row-1][col] & LEFT_OPEN:
                     if self.grid[row][col-1] & TOP_OPEN:
                         if cell & LEFT_OPEN:
