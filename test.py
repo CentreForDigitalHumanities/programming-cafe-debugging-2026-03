@@ -39,7 +39,6 @@ def random_maze():
 
 
 def test_render_maze(spanning_tree_maze):
-    import pdb; pdb.set_trace()
     assert str(spanning_tree_maze) == SPANNING_VISUAL
 
 
