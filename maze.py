@@ -211,7 +211,7 @@ class Maze:
                             visual += '┘ ' if cell & TOP_OPEN else '┴─'
                         else:
                             visual += '┤ ' if cell & TOP_OPEN else '┼─'
-            visual += '│\b' if cells[-1] & TOP_OPEN else '┤\n'
+            visual += '│\n' if cells[-1] & TOP_OPEN else '┤\n'
         visual += '└─'
         for cell in self.grid[-1][1:]:
             visual += '──' if cell & LEFT_OPEN else '┴─'
