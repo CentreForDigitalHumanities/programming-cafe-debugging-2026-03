@@ -183,12 +183,12 @@ class Maze:
     def __str__(self):
         """ Render the maze using box drawing Unicode symbols. """
         visual = '┌─'
-        for cell in self.grid[0][1:-1]:
+        for cell in self.grid[0][1:]:
             visual += '──' if cell & LEFT_OPEN else '┬─'
         visual += '┐\n'
-        for row, cells in enumerate(self.grid[1:-1]):
+        for row, cells in enumerate(self.grid[1:]):
             visual += '│ ' if cells[0] & TOP_OPEN else '├─'
-            for col, cell in enumerate(row[1:-1]):
+            for col, cell in enumerate(row[1:]):
                 if self.grid[row-1][col] & LEFT_OPEN:
                     if self.grid[row][col-1] & TOP_OPEN:
                         if cell & LEFT_OPEN:
@@ -213,7 +213,7 @@ class Maze:
                             visual += '┤ ' if cell & TOP_OPEN else '┼─'
             visual += '│\b' if cells[-1] & TOP_OPEN else '┤\n'
         visual += '└─'
-        for cell in self.grid[-1][1:-1]:
+        for cell in self.grid[-1][1:]:
             visual += '──' if cell & LEFT_OPEN else '┴─'
         visual += '┘\n'
         return visual
