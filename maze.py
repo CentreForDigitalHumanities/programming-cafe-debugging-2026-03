@@ -42,6 +42,7 @@ class Maze:
     def _generate(self):
         """ Internal method for generating a maze using Wilson's algorithm. """
         # Top left cell is added to the maze as open.
+        import pdb; pdb.set_trace()
         self.grid[0][0] = 0
         for row in range(self.height):
             for col in range (self.width):
