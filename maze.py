@@ -56,7 +56,8 @@ class Maze:
                     next_ = choice(list(self._adjacent(current, previous)))
                     if self.grid[next_.row][next_.col] & IN_PROGRESS:
                         self._remove_cycle(path, next_)
-                    self._connect(current, next_)
+                    else:
+                        self._connect(current, next_)
                     if not (self.grid[next_.row][next_.col] & UNSET):
                         self._add_to_maze(path)
                         break
