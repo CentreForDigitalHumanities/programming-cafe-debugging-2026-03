@@ -24,14 +24,13 @@ def make_grid(width, height):
 
 class Maze:
     """ Representation of a maze with grid and methods. """
-    def __init__(self, width=1, height=1, grid=None, generate=True):
+    def __init__(self, width=2, height=2, grid=None, generate=True):
         if grid:
-            given_height = len(grid)
-            width = len(grid[0]) if given_height else width
-            height = max(given_height, 1)
-        self.height = height
-        self.width = width
-        self.grid = make_grid(width, height)
+            height = len(grid)
+            width = len(grid[0]) if height else width
+        self.height = max(height, 2)
+        self.width = max(width, 2)
+        self.grid = make_grid(self.width, self.height)
         if grid:
             for row, cells in enumerate(grid):
                 for col, cell in enumerate(cells):
