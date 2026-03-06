@@ -30,7 +30,7 @@ class Maze:
             width = len(grid[0]) if height else width
         self.height = max(height, 2)
         self.width = max(width, 2)
-        self.grid = make_grid(width, height)
+        self.grid = make_grid(self.width, self.height)
         if grid:
             for row, cells in enumerate(grid):
                 for col, cell in enumerate(cells):
