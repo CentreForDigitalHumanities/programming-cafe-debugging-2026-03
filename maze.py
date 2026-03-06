@@ -24,14 +24,13 @@ def make_grid(width, height):
 
 class Maze:
     """ Representation of a maze with grid and methods. """
-    def __init__(self, width=1, height=1, grid=None, generate=True):
+    def __init__(self, width=2, height=2, grid=None, generate=True):
         if grid:
-            given_height = len(grid)
-            width = len(grid[0]) if given_height else width
-            height = max(given_height, 1)
-        self.height = height
-        self.width = width
-        self.grid = make_grid(width, height)
+            height = len(grid)
+            width = len(grid[0]) if height else width
+        self.height = max(height, 2)
+        self.width = max(width, 2)
+        self.grid = make_grid(self.width, self.height)
         if grid:
             for row, cells in enumerate(grid):
                 for col, cell in enumerate(cells):
@@ -56,7 +55,8 @@ class Maze:
                     next_ = choice(list(self._adjacent(current, previous)))
                     if self.grid[next_.row][next_.col] & IN_PROGRESS:
                         self._remove_cycle(path, next_)
-                    self._connect(current, next_)
+                    else:
+                        self._connect(current, next_)
                     if not (self.grid[next_.row][next_.col] & UNSET):
                         self._add_to_maze(path)
                         break
@@ -183,12 +183,12 @@ class Maze:
     def __str__(self):
         """ Render the maze using box drawing Unicode symbols. """
         visual = '┌─'
-        for cell in self.grid[0][1:-1]:
+        for cell in self.grid[0][1:]:
             visual += '──' if cell & LEFT_OPEN else '┬─'
         visual += '┐\n'
-        for row, cells in enumerate(self.grid[1:-1]):
+        for row, cells in enumerate(self.grid[1:], 1):
             visual += '│ ' if cells[0] & TOP_OPEN else '├─'
-            for col, cell in enumerate(row[1:-1]):
+            for col, cell in enumerate(cells[1:], 1):
                 if self.grid[row-1][col] & LEFT_OPEN:
                     if self.grid[row][col-1] & TOP_OPEN:
                         if cell & LEFT_OPEN:
@@ -211,9 +211,9 @@ class Maze:
                             visual += '┘ ' if cell & TOP_OPEN else '┴─'
                         else:
                             visual += '┤ ' if cell & TOP_OPEN else '┼─'
-            visual += '│\b' if cells[-1] & TOP_OPEN else '┤\n'
+            visual += '│\n' if cells[-1] & TOP_OPEN else '┤\n'
         visual += '└─'
-        for cell in self.grid[-1][1:-1]:
+        for cell in self.grid[-1][1:]:
             visual += '──' if cell & LEFT_OPEN else '┴─'
         visual += '┘\n'
         return visual

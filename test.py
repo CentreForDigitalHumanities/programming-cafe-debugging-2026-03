@@ -50,3 +50,8 @@ def test_is_spanning_tree(spanning_tree_maze, cyclic_maze, disconnected_maze):
 
 def test_generate_maze(random_maze):
     assert random_maze.is_spanning_tree()
+
+
+def test_generate_dead_end():
+    maze = Maze(10, 1)
+    assert maze.is_spanning_tree()
