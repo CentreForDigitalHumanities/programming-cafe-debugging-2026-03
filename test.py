@@ -53,5 +53,6 @@ def test_generate_maze(random_maze):
 
 
 def test_generate_dead_end():
+    import pdb; pdb.set_trace()
     maze = Maze(10, 1)
     assert maze.is_spanning_tree()
