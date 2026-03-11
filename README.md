@@ -181,3 +181,10 @@ git diff HEAD^!
 ## Contributing
 
 The code in this repository was only written for demonstration purposes, so there is no need to further improve on it. However, the documentation still serves an educational purpose. If you see a way in which this README or any other part of the repositorycould be improved on, please feel welcome to submit an [issue ticket][newissue]. You may also directly submit a pull request if you have a very concrete suggestion. Thanks in advance!
+
+
+## License
+
+Licensed under the [EUPL][eupl].
+
+[eupl]: https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12.
