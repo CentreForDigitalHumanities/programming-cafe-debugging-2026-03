@@ -101,6 +101,7 @@ The 4-bit and the 8-bit are still used for other purposes, but only during maze 
 
 The tests depend on [pytest][pytest]. You can for example install this using `pip install pytest`. Run the tests by calling `pytest test.py`.
 
+[pytest]: https://docs.pytest.org/en/stable/
 
 ## How code and git history evolved
 
@@ -123,8 +124,6 @@ When I reached a point where I was fairly confident that the code was working co
 
 [demo-clean]: https://github.com/CentreForDigitalHumanities/programming-cafe-debugging-2026-03/compare/demo-start...demo-clean?expand=1
 [rebase]: https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History
-
-
 
 ## Watching back the presentation
 
@@ -182,6 +181,7 @@ git diff HEAD^!
 
 The code in this repository was only written for demonstration purposes, so there is no need to further improve on it. However, the documentation still serves an educational purpose. If you see a way in which this README or any other part of the repositorycould be improved on, please feel welcome to submit an [issue ticket][newissue]. You may also directly submit a pull request if you have a very concrete suggestion. Thanks in advance!
 
+[newissue]: https://github.com/CentreForDigitalHumanities/programming-cafe-debugging-2026-03/issues/new
 
 ## License
 
